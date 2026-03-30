@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-zinc-950 text-zinc-300 antialiased;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-zinc-800 rounded-full hover:bg-zinc-700 transition-colors;
+  }
+}
+
+/* Prose overrides for chat bubbles */
+.prose {
+  @apply max-w-none;
+}
+.prose p {
+  @apply mb-4 last:mb-0;
+}
+.prose ul, .prose ol {
+  @apply mb-4 pl-4;
+}
+.prose li {
+  @apply mb-1;
+}
+.prose h1, .prose h2, .prose h3 {
+  @apply font-bold text-white mt-6 mb-2 first:mt-0;
+}
+.prose table {
+  @apply w-full border-collapse mb-4 text-xs;
+}
+.prose th, .prose td {
+  @apply border border-zinc-800 p-2 text-left;
+}
+.prose th {
+  @apply bg-zinc-900 text-zinc-400 font-mono uppercase tracking-widest;
+}
